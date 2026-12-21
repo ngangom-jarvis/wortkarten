@@ -29,7 +29,12 @@
 
   function saveProgress(storage, progress) {
     try {
-      storage.setItem(KEY, JSON.stringify(progress));
+      if (!progress || typeof progress !== "object" || Array.isArray(progress)) return false;
+      const clean = Object.create(null);
+      for (const word of Object.keys(progress)) {
+        if (validState(progress[word])) clean[word] = { level: progress[word].level, due: progress[word].due };
+      }
+      storage.setItem(KEY, JSON.stringify(clean));
       return true;
     } catch (e) {
       return false;

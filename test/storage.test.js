@@ -61,3 +61,27 @@ test("progress for a word survives a word list edit (matched by text)", () => {
   const p = P.loadProgress(s);
   assert.deepStrictEqual(words.map((w) => p[w] && p[w].level), [undefined, 3]);
 });
+
+test("save rejects invalid progress and does not persist invalid entries", () => {
+  for (const bad of [null, undefined, 42, "x", [1, 2]]) {
+    const s = fakeStorage();
+    assert.strictEqual(P.saveProgress(s, bad), false);
+    assert.strictEqual(s.getItem(P.KEY), null);
+  }
+  const s = fakeStorage();
+  assert.strictEqual(P.saveProgress(s, {
+    Hund: { level: 1, due: 100 }, Katze: { level: "x", due: 1 }, Maus: { level: 1 },
+    Baum: null, Haus: { level: -1, due: 5 }, Tisch: { level: 1, due: NaN },
+  }), true);
+  assert.deepStrictEqual(Object.keys(JSON.parse(s.getItem(P.KEY))), ["Hund"]);
+});
+
+test("missing or malformed storage object never throws", () => {
+  const bads = [undefined, null, {}, { getItem: 1, setItem: 2 }, { getItem() { return null; } }, { setItem() {} }, "str"];
+  for (const b of bads) {
+    assert.deepStrictEqual(Object.keys(P.loadProgress(b)), []);
+    assert.doesNotThrow(() => P.saveProgress(b, { Hund: { level: 1, due: 1 } }));
+  }
+  assert.strictEqual(P.saveProgress({}, {}), false);
+  assert.strictEqual(P.saveProgress({ getItem() {} }, {}), false);
+});
