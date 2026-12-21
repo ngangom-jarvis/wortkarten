@@ -1,0 +1,202 @@
+[
+  {
+    "word": "Hund",
+    "article": "der",
+    "sentence": "Der Hund bellt laut."
+  },
+  {
+    "word": "Katze",
+    "article": "die",
+    "sentence": "Die Katze schläft auf dem Sofa."
+  },
+  {
+    "word": "Maus",
+    "article": "die",
+    "sentence": "Die Maus ist sehr klein."
+  },
+  {
+    "word": "Pferd",
+    "article": "das",
+    "sentence": "Das Pferd läuft schnell."
+  },
+  {
+    "word": "Kuh",
+    "article": "die",
+    "sentence": "Die Kuh gibt Milch."
+  },
+  {
+    "word": "Vogel",
+    "article": "der",
+    "sentence": "Der Vogel singt im Baum."
+  },
+  {
+    "word": "Fisch",
+    "article": "der",
+    "sentence": "Der Fisch schwimmt im Wasser."
+  },
+  {
+    "word": "Schwein",
+    "article": "das",
+    "sentence": "Das Schwein liegt im Matsch."
+  },
+  {
+    "word": "Haus",
+    "article": "das",
+    "sentence": "Das Haus hat ein rotes Dach."
+  },
+  {
+    "word": "Tür",
+    "article": "die",
+    "sentence": "Die Tür ist offen."
+  },
+  {
+    "word": "Fenster",
+    "article": "das",
+    "sentence": "Das Fenster ist sauber."
+  },
+  {
+    "word": "Tisch",
+    "article": "der",
+    "sentence": "Der Tisch steht in der Küche."
+  },
+  {
+    "word": "Stuhl",
+    "article": "der",
+    "sentence": "Der Stuhl ist bequem."
+  },
+  {
+    "word": "Bett",
+    "article": "das",
+    "sentence": "Das Bett ist weich."
+  },
+  {
+    "word": "Lampe",
+    "article": "die",
+    "sentence": "Die Lampe leuchtet hell."
+  },
+  {
+    "word": "Garten",
+    "article": "der",
+    "sentence": "Im Garten blühen Blumen."
+  },
+  {
+    "word": "Schule",
+    "article": "die",
+    "sentence": "Die Schule beginnt um acht Uhr."
+  },
+  {
+    "word": "Lehrer",
+    "article": "der",
+    "sentence": "Der Lehrer erklärt die Aufgabe."
+  },
+  {
+    "word": "Lehrerin",
+    "article": "die",
+    "sentence": "Die Lehrerin liest eine Geschichte vor."
+  },
+  {
+    "word": "Buch",
+    "article": "das",
+    "sentence": "Das Buch liegt auf dem Tisch."
+  },
+  {
+    "word": "Stift",
+    "article": "der",
+    "sentence": "Der Stift schreibt blau."
+  },
+  {
+    "word": "Tasche",
+    "article": "die",
+    "sentence": "Die Tasche ist schwer."
+  },
+  {
+    "word": "Heft",
+    "article": "das",
+    "sentence": "Das Heft hat viele Seiten."
+  },
+  {
+    "word": "Pause",
+    "article": "die",
+    "sentence": "In der Pause spielen wir."
+  },
+  {
+    "word": "Apfel",
+    "article": "der",
+    "sentence": "Der Apfel ist rot und süß."
+  },
+  {
+    "word": "Banane",
+    "article": "die",
+    "sentence": "Die Banane ist gelb."
+  },
+  {
+    "word": "Brot",
+    "article": "das",
+    "sentence": "Das Brot schmeckt gut."
+  },
+  {
+    "word": "Milch",
+    "article": "die",
+    "sentence": "Die Milch ist kalt."
+  },
+  {
+    "word": "Käse",
+    "article": "der",
+    "sentence": "Der Käse liegt auf dem Brot."
+  },
+  {
+    "word": "Ei",
+    "article": "das",
+    "sentence": "Das Ei ist noch warm."
+  },
+  {
+    "word": "Suppe",
+    "article": "die",
+    "sentence": "Die Suppe ist heiß."
+  },
+  {
+    "word": "Kuchen",
+    "article": "der",
+    "sentence": "Der Kuchen riecht lecker."
+  },
+  {
+    "word": "Mutter",
+    "article": "die",
+    "sentence": "Die Mutter kocht das Essen."
+  },
+  {
+    "word": "Vater",
+    "article": "der",
+    "sentence": "Der Vater fährt das Auto."
+  },
+  {
+    "word": "Kind",
+    "article": "das",
+    "sentence": "Das Kind spielt im Hof."
+  },
+  {
+    "word": "Bruder",
+    "article": "der",
+    "sentence": "Der Bruder ist älter als ich."
+  },
+  {
+    "word": "Schwester",
+    "article": "die",
+    "sentence": "Die Schwester malt ein Bild."
+  },
+  {
+    "word": "Oma",
+    "article": "die",
+    "sentence": "Die Oma backt einen Kuchen."
+  },
+  {
+    "word": "Opa",
+    "article": "der",
+    "sentence": "Der Opa liest die Zeitung."
+  },
+  {
+    "word": "Familie",
+    "article": "die",
+    "sentence": "Die Familie isst zusammen."
+  }
+]
