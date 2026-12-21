@@ -52,14 +52,15 @@
   }
 
   function showNext() {
-    current = Deck.pickNext(words, progress, Date.now(), isDue, current && current.word);
+    current = Deck.pickNext(words, progress, Date.now(), isDue, current && Deck.entryKey(current));
     flipped = false;
     render();
   }
 
   function answer(fn) {
     if (!current) return;
-    progress[current.word] = fn(progress[current.word], Date.now());
+    const k = Deck.entryKey(current);
+    progress[k] = fn(progress[k], Date.now());
     Storage.saveProgress(store, progress); // save after every answer
     showNext();
   }
@@ -72,7 +73,12 @@
   function showParents(on) {
     $("parents").hidden = !on;
     $("learn").hidden = on;
-    if (!on) showNext();
+    if (on) {
+      clearTimeout(timer); // no due timer while Parents is open
+      timer = null;
+    } else {
+      showNext();
+    }
   }
   $("parents-link").addEventListener("click", (e) => { e.preventDefault(); showParents(true); });
   $("parents-back").addEventListener("click", () => showParents(false));

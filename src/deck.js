@@ -30,13 +30,18 @@
     }
   }
 
+  // Stable identity of an entry (article + word), used for dedupe and progress keys.
+  function entryKey(e) {
+    return e.article.toLowerCase() + " " + e.word.toLowerCase();
+  }
+
   // Starter words first, then custom words that are not already present (same article + word).
   // Custom words have no progress yet, so they are due (new).
   function mergeWords(starter, custom) {
     const seen = new Set();
     const out = [];
     for (const e of [...starter, ...custom].filter(validEntry)) {
-      const k = e.article.toLowerCase() + " " + e.word.toLowerCase();
+      const k = entryKey(e);
       if (seen.has(k)) continue;
       seen.add(k);
       out.push(e);
@@ -45,20 +50,20 @@
   }
 
   // Next due card: never-seen words first (list order), then the longest overdue.
-  // Returns null when nothing is due. `skipWord` avoids showing the same card twice in a row if possible.
-  function pickNext(words, progress, now, isDue, skipWord) {
-    const due = words.filter((w) => isDue(progress[w.word], now));
+  // Returns null when nothing is due. `skipKey` (an entryKey) avoids showing the same card twice in a row if possible.
+  function pickNext(words, progress, now, isDue, skipKey) {
+    const due = words.filter((w) => isDue(progress[entryKey(w)], now));
     if (due.length === 0) return null;
-    const rank = (w) => (progress[w.word] ? progress[w.word].due : -Infinity);
+    const rank = (w) => (progress[entryKey(w)] ? progress[entryKey(w)].due : -Infinity);
     const sorted = due.map((w, i) => ({ w, i })).sort((a, b) => rank(a.w) - rank(b.w) || a.i - b.i).map((x) => x.w);
-    return sorted.find((w) => w.word !== skipWord) || sorted[0];
+    return sorted.find((w) => entryKey(w) !== skipKey) || sorted[0];
   }
 
   // Earliest strictly-future due time among all words, or null (overdue cards are ignored).
   function nextDueTime(words, progress, now) {
     let t = null;
     for (const w of words) {
-      const s = progress[w.word];
+      const s = progress[entryKey(w)];
       if (s && s.due > now && (t === null || s.due < t)) t = s.due;
     }
     return t;
@@ -84,7 +89,7 @@
     }
   }
 
-  const api = { KEY, loadCustomWords, saveCustomWords, mergeWords, pickNext, nextDueTime, addCustomWords, loadStarterWords };
+  const api = { KEY, entryKey, loadCustomWords, saveCustomWords, mergeWords, pickNext, nextDueTime, addCustomWords, loadStarterWords };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.Deck = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);

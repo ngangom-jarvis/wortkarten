@@ -25,19 +25,19 @@ test("mergeWords appends new words and drops duplicates", () => {
 
 test("pickNext: new words are due, answered future words are not", () => {
   const words = [w("der", "A"), w("der", "B"), w("der", "C")];
-  const progress = { A: { level: 1, due: 2000 }, B: { level: 0, due: 500 } };
+  const progress = { "der a": { level: 1, due: 2000 }, "der b": { level: 0, due: 500 } };
   assert.strictEqual(D.pickNext(words, progress, 1000, S.isDue).word, "C");
-  assert.strictEqual(D.pickNext(words, progress, 1000, S.isDue, "C").word, "B");
-  assert.strictEqual(D.pickNext(words, { A: { level: 1, due: 2000 }, B: { level: 0, due: 5000 }, C: { level: 0, due: 3000 } }, 1000, S.isDue), null);
+  assert.strictEqual(D.pickNext(words, progress, 1000, S.isDue, "der c").word, "B");
+  assert.strictEqual(D.pickNext(words, { "der a": { level: 1, due: 2000 }, "der b": { level: 0, due: 5000 }, "der c": { level: 0, due: 3000 } }, 1000, S.isDue), null);
 });
 
 test("nextDueTime", () => {
   assert.strictEqual(D.nextDueTime([w("der", "A")], {}, 0), null);
   const ws = [w("der", "A"), w("der", "B")];
-  assert.strictEqual(D.nextDueTime(ws, { A: { level: 0, due: 9 }, B: { level: 0, due: 4 } }, 0), 4);
+  assert.strictEqual(D.nextDueTime(ws, { "der a": { level: 0, due: 9 }, "der b": { level: 0, due: 4 } }, 0), 4);
   // overdue ignored, earliest future returned
-  assert.strictEqual(D.nextDueTime(ws, { A: { level: 0, due: 9 }, B: { level: 0, due: 4 } }, 5), 9);
-  assert.strictEqual(D.nextDueTime(ws, { A: { level: 0, due: 3 }, B: { level: 0, due: 4 } }, 5), null);
+  assert.strictEqual(D.nextDueTime(ws, { "der a": { level: 0, due: 9 }, "der b": { level: 0, due: 4 } }, 5), 9);
+  assert.strictEqual(D.nextDueTime(ws, { "der a": { level: 0, due: 3 }, "der b": { level: 0, due: 4 } }, 5), null);
 });
 
 test("mergeWords ignores malformed entries", () => {
@@ -60,4 +60,11 @@ test("loadStarterWords reports fetch failures", async () => {
   for (const f of [async () => { throw new Error("offline"); }, async () => ({ ok: false }), async () => ({ ok: true, json: async () => { throw new Error("x"); } }), async () => ({ ok: true, json: async () => ({}) })]) {
     assert.deepStrictEqual(await D.loadStarterWords(f, "u"), { words: [], error: true });
   }
+});
+
+test("same word with different articles has separate progress", () => {
+  const words = [w("der", "Band"), w("das", "Band")];
+  const progress = { [D.entryKey(words[0])]: { level: 1, due: 9000 } };
+  assert.strictEqual(D.pickNext(words, progress, 1000, S.isDue).article, "das");
+  assert.strictEqual(D.nextDueTime(words, progress, 1000), 9000);
 });
