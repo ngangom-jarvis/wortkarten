@@ -1,0 +1,11 @@
+{
+  "name": "Wortkarten",
+  "short_name": "Wortkarten",
+  "lang": "de",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4f1ea",
+  "theme_color": "#f4f1ea"
+}
