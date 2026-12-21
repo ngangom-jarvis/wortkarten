@@ -26,3 +26,5 @@ main { min-height: 100%; display: flex; flex-direction: column; align-items: cen
   .done { width: 100%; }
   .parents-link { position: fixed; right: 8px; bottom: 4px; }
 }
+
+#parents-result.error { color: #b00020; font-weight: bold; }

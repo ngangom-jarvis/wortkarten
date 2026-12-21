@@ -35,7 +35,7 @@
   function mergeWords(starter, custom) {
     const seen = new Set();
     const out = [];
-    for (const e of [...starter, ...custom]) {
+    for (const e of [...starter, ...custom].filter(validEntry)) {
       const k = e.article.toLowerCase() + " " + e.word.toLowerCase();
       if (seen.has(k)) continue;
       seen.add(k);
@@ -54,17 +54,37 @@
     return sorted.find((w) => w.word !== skipWord) || sorted[0];
   }
 
-  // Earliest future due time among all words, or null.
-  function nextDueTime(words, progress) {
+  // Earliest strictly-future due time among all words, or null (overdue cards are ignored).
+  function nextDueTime(words, progress, now) {
     let t = null;
     for (const w of words) {
       const s = progress[w.word];
-      if (s && (t === null || s.due < t)) t = s.due;
+      if (s && s.due > now && (t === null || s.due < t)) t = s.due;
     }
     return t;
   }
 
-  const api = { KEY, loadCustomWords, saveCustomWords, mergeWords, pickNext, nextDueTime };
+  // Adds parsed words to custom list, saves, merges. `saved` is false if storage failed.
+  function addCustomWords(storage, starter, custom, added) {
+    const nextCustom = custom.concat(added);
+    const saved = saveCustomWords(storage, nextCustom);
+    return { custom: nextCustom, words: mergeWords(starter, nextCustom), saved };
+  }
+
+  // Loads starter words. Never throws: { words, error } where error is true on any failure.
+  async function loadStarterWords(fetchFn, url) {
+    try {
+      const res = await fetchFn(url);
+      if (!res.ok) return { words: [], error: true };
+      const data = await res.json();
+      if (!Array.isArray(data)) return { words: [], error: true };
+      return { words: data.filter(validEntry), error: false };
+    } catch (e) {
+      return { words: [], error: true };
+    }
+  }
+
+  const api = { KEY, loadCustomWords, saveCustomWords, mergeWords, pickNext, nextDueTime, addCustomWords, loadStarterWords };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.Deck = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);

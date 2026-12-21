@@ -4,11 +4,8 @@
   const store = window.localStorage;
   const { isDue, answerKnown, answerAgain } = Scheduler;
 
-  let starter = [];
-  try {
-    const res = await fetch("data/words.json");
-    starter = await res.json();
-  } catch (e) { /* no words available */ }
+  const loaded = await Deck.loadStarterWords(fetch.bind(window), "data/words.json");
+  const starter = loaded.words;
 
   let custom = Deck.loadCustomWords(store);
   let words = Deck.mergeWords(starter, custom);
@@ -21,11 +18,18 @@
 
   function render() {
     clearTimeout(timer);
+    $("load-error").hidden = !loaded.error;
+    if (loaded.error && words.length === 0) {
+      card.hidden = true;
+      $("answers").hidden = true;
+      $("done").hidden = true;
+      return;
+    }
     if (!current) {
       card.hidden = true;
       $("answers").hidden = true;
       $("done").hidden = false;
-      const t = Deck.nextDueTime(words, progress);
+      const t = Deck.nextDueTime(words, progress, Date.now());
       if (t !== null) timer = setTimeout(showNext, Math.min(Math.max(t - Date.now(), 1000), 2147483647));
       return;
     }
@@ -82,17 +86,22 @@
       list.append(li);
     }
     if (r.words.length) {
-      custom = custom.concat(r.words);
-      const saved = Deck.saveCustomWords(store, custom);
-      words = Deck.mergeWords(starter, custom);
+      const added = Deck.addCustomWords(store, starter, custom, r.words);
+      custom = added.custom;
+      words = added.words;
+      const saved = added.saved;
+      $("parents-result").classList.toggle("error", !saved);
       $("parents-result").textContent = r.words.length + " Wörter hinzugefügt" +
         (r.duplicates.length ? ", " + r.duplicates.length + " schon vorhanden" : "") +
-        (saved ? "." : ". Achtung: Speichern auf dem Gerät hat nicht geklappt.");
+        (saved ? "." : ". FEHLER: Speichern auf dem Gerät hat nicht geklappt. Die Wörter sind nach dem Neuladen weg.");
     } else {
+      $("parents-result").classList.remove("error");
       $("parents-result").textContent = r.duplicates.length ? r.duplicates.length + " schon vorhanden, nichts Neues." : "Keine Wörter hinzugefügt.";
     }
     $("parents-text").value = r.errors.map((e) => e.text).join("\n"); // keep only the lines to fix
   });
+
+  $("retry").addEventListener("click", () => location.reload());
 
   showNext();
 
