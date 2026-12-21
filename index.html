@@ -2,14 +2,45 @@
 <html lang="de">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Wortkarten</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#f4f1ea">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Wortkarten">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main>
-    <div id="card" class="card" aria-live="polite"></div>
+  <main id="learn">
+    <button id="card" class="card" type="button" aria-live="polite" aria-label="Karte umdrehen"></button>
+    <div id="answers" class="answers" hidden>
+      <button id="again" class="btn again" type="button">Nochmal üben</button>
+      <button id="know" class="btn know" type="button">Gewusst!</button>
+    </div>
+    <div id="load-error" class="done" role="alert" hidden>
+      <p>Die Wörter konnten nicht geladen werden. Bitte Internet prüfen und es noch einmal versuchen.</p>
+      <button id="retry" class="btn know" type="button">Nochmal laden</button>
+    </div>
+    <p id="done" class="done" hidden>Super! Für heute sind alle Karten geschafft. 🎉</p>
+    <a id="parents-link" class="parents-link" href="#parents">Eltern</a>
   </main>
+  <section id="parents" class="parents" hidden>
+    <h1>Eltern</h1>
+    <p>Eine Zeile pro Wort, zum Beispiel:<br><code>der Hund; Der Hund bellt laut.</code></p>
+    <textarea id="parents-text" rows="10" aria-label="Wörter einfügen"></textarea>
+    <div class="parents-actions">
+      <button id="add-words" class="btn know" type="button">Add words</button>
+      <button id="parents-back" class="btn again" type="button">Zurück</button>
+    </div>
+    <p id="parents-result" role="status"></p>
+    <ul id="parents-errors"></ul>
+  </section>
+  <script src="src/scheduler.js"></script>
+  <script src="src/storage.js"></script>
+  <script src="src/parser.js"></script>
+  <script src="src/deck.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

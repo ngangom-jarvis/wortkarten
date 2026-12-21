@@ -1,3 +1,30 @@
-body { margin: 0; font-family: system-ui, sans-serif; background: #f4f1ea; }
-main { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box; }
-.card { width: 100%; max-width: 480px; min-height: 240px; display: flex; align-items: center; justify-content: center; background: #fff; border-radius: 16px; box-shadow: 0 4px 16px rgba(0,0,0,.15); font-size: 48px; text-align: center; padding: 24px; box-sizing: border-box; }
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #f4f1ea; color: #222;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+[hidden] { display: none !important; }
+main { min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 16px; }
+.card { width: 100%; max-width: 560px; min-height: 40vh; min-width: 44px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+  background: #fff; border: 0; border-radius: 24px; box-shadow: 0 4px 16px rgba(0,0,0,.15); font: inherit; color: inherit;
+  font-size: clamp(36px, 9vw, 56px); text-align: center; padding: 24px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.card .sentence { font-size: clamp(24px, 5vw, 32px); }
+.answers { display: flex; gap: 16px; width: 100%; max-width: 560px; }
+.btn { flex: 1; min-height: 72px; border: 0; border-radius: 36px; font: inherit; font-size: 26px; font-weight: 600; color: #fff; cursor: pointer; padding: 8px 16px; }
+.know { background: #3aa655; }
+.again { background: #f08a24; }
+.done { font-size: 32px; text-align: center; max-width: 560px; }
+.parents-link { font-size: 14px; color: #777; padding: 12px; }
+.parents { max-width: 640px; margin: 0 auto; padding: 16px; font-size: 18px; }
+.parents textarea { width: 100%; font: inherit; font-size: 18px; padding: 8px; }
+.parents-actions { display: flex; gap: 12px; margin-top: 12px; }
+#parents-errors { color: #b00020; }
+/* landscape on phones: card and buttons side by side */
+@media (orientation: landscape) and (max-height: 520px) {
+  main { flex-direction: row; flex-wrap: wrap; }
+  .card { min-height: 70vh; width: 55%; }
+  .answers { flex-direction: column; width: 35%; }
+  .done { width: 100%; }
+  .parents-link { position: fixed; right: 8px; bottom: 4px; }
+}
+
+#parents-result.error { color: #b00020; font-weight: bold; }
